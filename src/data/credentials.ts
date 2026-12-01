@@ -4,8 +4,8 @@ export interface Credential {
   url?: string;
 }
 
-// Numbers verified against /home/kevin/360tft-hub/data/portfolio-metrics.json (2026-05-04).
-// Do not edit numbers without refreshing portfolio-metrics.json first.
+// Numbers verified against the internal portfolio metrics file (2026-05-04).
+// Do not edit numbers without refreshing that file first.
 export const credentials: Credential[] = [
   {
     name: "UEFA Licensed coach",

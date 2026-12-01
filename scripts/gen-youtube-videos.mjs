@@ -1,6 +1,7 @@
 /**
  * Pull videos from YouTube channels and write src/data/youtube-videos.ts
- * Uses YOUTUBE_API_KEY from ~/.env.shared
+ * Uses YOUTUBE_API_KEY from the environment, else from the shared env file
+ * (ENV_FILE, default ~/.env.shared).
  *
  * Run manually:  node scripts/gen-youtube-videos.mjs
  * Run via cron:   scripts/refresh-youtube-videos-cron.sh (weekly, commits + pushes on change)
@@ -8,12 +9,14 @@
 import { readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
+import { homedir } from 'os'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 // Load env
-const envShared = readFileSync('/home/kevin/.env.shared', 'utf8')
-const apiKey = envShared.match(/YOUTUBE_API_KEY=(.+)/)?.[1]?.trim()
+const apiKey = process.env.YOUTUBE_API_KEY?.trim() ||
+  readFileSync(process.env.ENV_FILE || join(homedir(), '.env.shared'), 'utf8')
+    .match(/YOUTUBE_API_KEY=(.+)/)?.[1]?.trim()
 if (!apiKey) { console.error('No YOUTUBE_API_KEY found'); process.exit(1) }
 
 const OUT = join(__dirname, '..', 'src', 'data', 'youtube-videos.ts')
