@@ -15,7 +15,7 @@
 # No human input required: pure data refresh, no HARD-BAN surface.
 set -euo pipefail
 
-REPO_DIR=/home/kevin/kevin-middleton-site-cron
+REPO_DIR="${REPO_DIR:-$HOME/kevin-middleton-site-cron}"
 LOG_PREFIX="$(date -u +%FT%TZ)"
 
 cd "$REPO_DIR"
