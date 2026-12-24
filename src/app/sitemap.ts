@@ -24,5 +24,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...essayUrls,
+    ...["/videos", "/tweets"].map((path) => ({
+      url: `${SITE.url}${path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
   ];
 }

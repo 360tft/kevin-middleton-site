@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Kevin Middleton",
-  title: "Kevin Middleton: UEFA Licensed, coached since 2010, and over 25,000 people have signed up to my apps.",
+  title: "Kevin Middleton: football coach and AI builder",
   description:
-    "UEFA Licensed, coached since 2010, coached over 1,000 players, worked at every level of the game, and over 25,000 people have signed up to my apps. Get the free Small-Sided Games cheat sheet, or work with me 1-on-1.",
+    "UEFA Licensed, coached since 2010. I help football founders, clubs and federations build AI that coaches use. Free cheat sheet for coaches.",
   url: "https://kevinmiddleton.360tft.com",
 } as const;
 
@@ -38,6 +38,9 @@ export const CONSULTING = {
 } as const;
 
 const UTM = "utm_source=kevinsite";
+
+/** FootballGPT counts sign-ups by this tag. Our links hide the referrer, so nothing else shows the source. */
+export const footballGptLink = (place: string) => `https://footballgpt.co/?pid=kevinsite-${place}`;
 
 export const COACHING_LADDER = [
   {

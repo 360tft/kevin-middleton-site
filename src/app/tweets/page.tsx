@@ -4,6 +4,7 @@ import { TweetsClient } from "./tweets-client";
 import { loadTweets } from "./load-tweets";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tweets" },
   title: "Tweets",
   description:
     "An archive of Kevin Middleton's tweets on football coaching, AI, and building in public.",

@@ -1,3 +1,5 @@
+import { footballGptLink } from "@/lib/constants";
+
 export interface Credential {
   name: string;
   metric: string;
@@ -14,7 +16,7 @@ export const credentials: Credential[] = [
   {
     name: "FootballGPT",
     metric: "AI for coaching",
-    url: "https://footballgpt.co",
+    url: footballGptLink("work"),
   },
   {
     name: "Football Coaching Academy",
