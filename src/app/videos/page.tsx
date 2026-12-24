@@ -4,6 +4,7 @@ import { youtubeVideos } from "@/data/youtube-videos";
 import { VideoGrid } from "./video-grid";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/videos" },
   title: "Videos",
   description:
     "YouTube videos from Kevin Middleton on football coaching, player development, and building AI for football.",

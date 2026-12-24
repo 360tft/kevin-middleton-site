@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/section";
 import { ConsultingCard } from "@/components/consulting-card";
 import { CredentialsList } from "@/components/credentials-list";
 import { CoachingLadder } from "@/components/coaching-ladder";
 import { HERO_CHEAT_SHEET_CTA, CONSULTING, STORES } from "@/lib/constants";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

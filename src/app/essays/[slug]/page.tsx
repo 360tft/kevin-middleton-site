@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Section } from "@/components/section";
 import { getEssayBySlug, getAllEssaySlugs } from "@/data/essays";
-import { SITE } from "@/lib/constants";
+import { SITE, footballGptLink } from "@/lib/constants";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: essay.title,
     description: essay.excerpt,
+    alternates: { canonical: `/essays/${essay.slug}` },
     openGraph: {
       title: essay.title,
       description: essay.excerpt,
@@ -117,6 +118,20 @@ export default async function EssayPage({ params }: Props) {
           </h1>
 
           <div className="flex flex-col gap-6">{renderBody(essay.body)}</div>
+
+          <div className="mt-12 rounded-lg border border-[#1e2229] p-6">
+            <p className="text-[16px] text-[#c0c0c0] leading-relaxed mb-4">
+              Have a session to plan? Tell FootballGPT the age group, the numbers and the topic.
+            </p>
+            <a
+              href={footballGptLink("essay")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-5 py-3 bg-[#E5A11C] hover:bg-[#d49417] text-[#0a0c0f] font-semibold text-[14px] rounded-lg transition-colors"
+            >
+              Plan a session with FootballGPT
+            </a>
+          </div>
         </div>
       </Section>
     </>
