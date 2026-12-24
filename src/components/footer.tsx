@@ -2,7 +2,7 @@ import { SOCIAL } from "@/lib/constants";
 
 const COMMUNITIES = [
   { label: "Football Coaching Academy", href: "https://www.skool.com/coachingacademy" },
-  { label: "360TFT Skool", href: "https://www.skool.com/360tft-7374" },
+  { label: "Football Coaching Directory", href: "https://www.skool.com/360tft-7374" },
   { label: "AI Football Skool", href: "https://www.skool.com/aifootball" },
   { label: "The 2 Drill Club", href: "https://www.skool.com/the-2-drill-club-5017" },
 ];

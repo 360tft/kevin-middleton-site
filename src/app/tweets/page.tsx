@@ -1,13 +1,17 @@
 import { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import { Section, PageTitle, PageIntro } from "@/components/section";
 import { TweetsClient } from "./tweets-client";
 import { loadTweets } from "./load-tweets";
 
+const description =
+  "An archive of Kevin Middleton's tweets on football coaching, AI, and building in public.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/tweets" },
   title: "Tweets",
-  description:
-    "An archive of Kevin Middleton's tweets on football coaching, AI, and building in public.",
+  description,
+  ...shareCard("Tweets | Kevin Middleton", description, "/tweets"),
 };
 
 export default function TweetsPage() {

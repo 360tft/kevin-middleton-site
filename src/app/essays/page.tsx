@@ -1,13 +1,17 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { shareCard } from "@/lib/share";
 import { Section, PageTitle, PageIntro } from "@/components/section";
 import { essays } from "@/data/essays";
+
+const description =
+  "Longform essays on AI in football coaching, grassroots coach development, and what the data actually shows, by Kevin Middleton.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/essays" },
   title: "Writing",
-  description:
-    "Longform essays on AI in football coaching, grassroots coach development, and what the data actually shows, by Kevin Middleton.",
+  description,
+  ...shareCard("Writing | Kevin Middleton", description, "/essays"),
 };
 
 function formatDate(dateStr: string): string {

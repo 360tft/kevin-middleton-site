@@ -1,16 +1,20 @@
 import { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import { Section, PageTitle, PageIntro } from "@/components/section";
 import { youtubeVideos } from "@/data/youtube-videos";
 import { VideoGrid } from "./video-grid";
 
+const description =
+  "YouTube videos from Kevin Middleton on football coaching, player development, and building AI for football.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/videos" },
   title: "Videos",
-  description:
-    "YouTube videos from Kevin Middleton on football coaching, player development, and building AI for football.",
+  description,
+  ...shareCard("Videos | Kevin Middleton", description, "/videos"),
 };
 
-const longFormVideos = youtubeVideos.filter(
+const listedVideos = youtubeVideos.filter(
   (v) => !/#shorts/i.test(v.title ?? "")
 );
 
@@ -23,7 +27,7 @@ export default function VideosPage() {
         </p>
         <PageTitle>Videos</PageTitle>
         <PageIntro>
-          Long-form coaching content, AI in football, and building in public — all on the{" "}
+          Coaching sessions, AI in football and building in public, all on the{" "}
           <a
             href="https://www.youtube.com/@360TFT"
             target="_blank"
@@ -36,10 +40,10 @@ export default function VideosPage() {
         </PageIntro>
       </div>
 
-      {longFormVideos.length === 0 ? (
+      {listedVideos.length === 0 ? (
         <EmptyState />
       ) : (
-        <VideoGrid videos={longFormVideos} />
+        <VideoGrid videos={listedVideos} />
       )}
     </Section>
   );
