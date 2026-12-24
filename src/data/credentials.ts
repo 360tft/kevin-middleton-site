@@ -58,7 +58,7 @@ export const credentials: Credential[] = [
     url: "https://www.skool.com/aifootball",
   },
   {
-    name: "360TFT Skool",
+    name: "Football Coaching Directory on Skool",
     metric: "153 member free coaching community",
     url: "https://www.skool.com/360tft-7374",
   },

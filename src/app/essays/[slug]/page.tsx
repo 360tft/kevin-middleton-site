@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Section } from "@/components/section";
 import { getEssayBySlug, getAllEssaySlugs } from "@/data/essays";
 import { SITE, footballGptLink } from "@/lib/constants";
+import { shareCard } from "@/lib/share";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,22 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const essay = getEssayBySlug(slug);
   if (!essay) return {};
+  const share = shareCard(essay.title, essay.excerpt, `/essays/${essay.slug}`);
   return {
     title: essay.title,
     description: essay.excerpt,
     alternates: { canonical: `/essays/${essay.slug}` },
-    openGraph: {
-      title: essay.title,
-      description: essay.excerpt,
-      type: "article",
-      publishedTime: essay.date,
-      authors: [SITE.name],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: essay.title,
-      description: essay.excerpt,
-    },
+    openGraph: { ...share.openGraph, type: "article", publishedTime: essay.date, authors: [SITE.name] },
+    twitter: share.twitter,
   };
 }
 
